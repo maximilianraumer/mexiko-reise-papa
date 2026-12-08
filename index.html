@@ -299,7 +299,7 @@ const TRIP = {
   subtitle: "Max & Papa · 06.–22. Dezember",
   start: "2026-12-06",
   end: "2026-12-22",
-  updated: "2026-11-19",   // Datenstand (wird in der App angezeigt)
+  updated: "2026-12-07",   // Datenstand (wird in der App angezeigt)
 };
 
 // Klima-Richtwerte Dezember (langjährige Mittel, gerundet; Quellen: weatheronthisday/NOAA, weatherapi.com,
@@ -375,6 +375,8 @@ const PLACES = {
   casakahlo:[19.3497,-99.1596,"Casa Kahlo (Rotes Haus)","Casa Kahlo, Aguayo 54, Coyoacán"],
   pulmotravel:[23.4410,-109.4275,"Cabo Pulmo Travel (Tauchshop)","Cabo Pulmo Travel"],
   gregory:[22.8850,-109.9110,"Gregory Tours · Marina Cabo San Lucas","Monumento al Surf, Marina Cabo San Lucas"],
+  condesa:[19.4115,-99.1705,"Parque México (Condesa)","Parque México, Condesa"],
+  zocalo:[19.4326,-99.1332,"Zócalo & Catedral Metropolitana","Catedral Metropolitana de la Ciudad de México"],
   // Geheimtipps
   anahuacalli:[19.3237,-99.1449,"Museo Anahuacalli","Museo Diego Rivera Anahuacalli"],
   yagul:[16.9573,-96.4636,"Yagul","Zona Arqueológica de Yagul"],
@@ -404,7 +406,6 @@ const HUBS = [
 // Wege: flight | bus | car | boat ; pts = Ortsschlüssel oder [lat,lng]
 const LEGS = [
   {id:"L1", dur:"1:34 Std. (08:16–09:50)", type:"flight", day:"2026-12-06", pts:["mty_ap","mex_ap"], label:"Flug MTY → MEX (Max)"},
-  {id:"L13", dur:"ca. 1 Std. pro Strecke",type:"bus",    day:"2026-12-08", pts:["cdmx",[19.55,-98.98],"teo"], label:"Bus nach Teotihuacán"},
   {id:"L2", dur:"1:10 Std. (18:06–19:16) · vorher 60–90 Min. zum Flughafen NLU", type:"flight", day:"2026-12-10", pts:["nlu","oax_ap"], label:"Flug NLU → OAX"},
   {id:"L14", dur:"Tule ca. 45 Min. · Mitla +1 Std. · Hierve el Agua +1 Std. (optional)",type:"car",    day:"2026-12-12", pts:["oax","tule","mitla","matatlan"], label:"Tagestour Valles Centrales"},
   {id:"L3", dur:"09:00 – ca. 13:00 (ADO Primera)", type:"bus",    day:"2026-12-13", pts:["ado_oax",[16.70,-96.78],[16.25,-96.98],"pxm"], label:"ADO-Bus Oaxaca → Puerto Escondido"},
@@ -571,15 +572,16 @@ const DAYS = [
    ["Tagsüber","Ruhiger Tag, Viertel erkunden",null,"roma"],
    ["Abends","Papa landet in Mexico City","Flugdaten fehlen noch","mex_ap","fl-papa-in"],
    ["20:00","Abendessen in Roma Norte / Condesa",null,"roma"]]},
- {date:"2026-12-08", clim:"cdmx", stage:"cdmx", title:"Teotihuacán & Centro Histórico", sleep:"h-cdmx", legs:["L13"], items:[
-   ["08:00","Bus nach Teotihuacán","Anlage öffnet 9:00 – früh los. Sonnencreme, Wasser, Mütze","teo"],
-   ["Bis 13:30","Sonnen- & Mondpyramide, Calzada de los Muertos","Mittagessen in La Gruta, Rückfahrt ca. 15:00","teo"],
-   ["Ab 15:00","Palacio Nacional (Diego-Rivera-Wandbilder)","Reisepass mitnehmen, schließt ca. 17:00","palacio"],
-   ["Ca. 16:15","Palacio de Bellas Artes","Notfalls nur von außen","bellas"],
-   ["Ca. 17:30","Torre Latinoamericana – Sonnenuntergang","Tickets vor Ort","torre"],
-   ["Danach","Paseo de la Reforma, Ángel de la Independencia","Zwischen den Stationen ggf. Uber","angel"],
-   ["Ab 20:30","Abendessen & Mariachi, Plaza Garibaldi","Auf Taschen und Wertsachen achten","garibaldi"]],
-   sug:["Der Tag ist sehr dicht. Vorschlag: Reforma & Ángel auf den 10.12. morgens verschieben – liegt direkt auf dem Weg zum Chapultepec-Park."]},
+ {date:"2026-12-08", clim:"cdmx", stage:"cdmx", title:"Ruhiger Tag: Condesa & Centro Histórico", sleep:"h-cdmx", items:[
+   ["Ausschlafen","Langsam ankommen, viel trinken","Jetlag und 2.240 m Höhe – heute bewusst Tempo rausnehmen","roma"],
+   ["Ca. 10:30","Spätes Frühstück in Roma Norte / Condesa","Café mit Terrasse, kein fester Termin","roma"],
+   ["Ca. 12:00","Spaziergang Parque México & Avenida Ámsterdam","Flach, schattig, viele Bänke – jederzeit abbrechbar","condesa"],
+   ["Ca. 14:00","Uber ins Centro Histórico (ca. 20 Min.), Mittagessen",null,"zocalo"],
+   ["Ca. 15:00","Zócalo & Catedral Metropolitana","Optional: Palacio Nacional (Rivera-Wandbilder) – Reisepass nötig, nur wenn die Energie reicht","zocalo"],
+   ["Ca. 16:15","Palacio de Bellas Artes & Alameda Central","Bellas Artes notfalls nur von außen, Pause im Park","bellas"],
+   ["Ca. 17:30","Torre Latinoamericana – Sonnenuntergang über der Stadt","Sitzen mit Aussicht; Tickets vor Ort","torre"],
+   ["Ca. 19:00","Uber zurück, frühes Abendessen in Roma / Condesa","Früh schlafen – morgen geht es um 8:30 nach Xochimilco","roma"]],
+   sug:["Teotihuacán entfällt. Falls ihr es doch noch sehen wollt: am 10.12. vormittags statt Chapultepec (ca. 1 Std. Fahrt pro Strecke) – dann aber ohne Museum.","Reforma & Ángel de la Independencia passen gut auf den 10.12. morgens – liegen auf dem Weg zum Chapultepec-Park."]},
  {date:"2026-12-09", clim:"cdmx", stage:"cdmx", title:"Xochimilco, Coyoacán & San Ángel", sleep:"h-cdmx", items:[
    ["08:30","Trajinera-Fahrt in Xochimilco (1,5–2 Std.)","Embarcadero Nuevo Nativitas, Preis vorher aushandeln","xochi"],
    ["Ab 12:00","Coyoacán: Mercado, Plaza Hidalgo, Mittagessen",null,"coyo"],
@@ -588,13 +590,14 @@ const DAYS = [
    ["Abends","Freier Abend, Essen in Roma / Condesa",null,"roma"]],
    sug:["Xochimilco ruhiger erleben: statt Nativitas am Embarcadero Cuemanco starten – Öko-Route durch die Chinampas mit Axolotl-Schutzstation statt Party-Booten."]},
  {date:"2026-12-10", clim:"oax", stage:"oax", title:"Chapultepec & Flug nach Oaxaca", sleep:"h-oax", legs:["L2"], items:[
+   ["Optional 08:15","Spaziergang Paseo de la Reforma & Ángel de la Independencia","Ca. 2 km zu Fuß bis zum Museum","angel"],
    ["09:00","Chapultepec-Park & Museo Nacional de Antropología","Bis ca. 12:30","antro"],
    ["13:00","Mittagessen in Polanco, Gepäck abholen",null,"polanco"],
    ["15:00","Fahrt zum Flughafen NLU (AIFA)","Direktbus 60–90 Min., online einchecken","nlu"],
    ["18:06","Flug nach Oaxaca","Landung 19:16","nlu","fl-nlu-oax"],
    ["Ca. 19:30","Uber ins Centro (ca. 30 Min.), Check-in",null,"oax","h-oax"],
    ["Abends","Abendessen, Spaziergang über den Zócalo",null,"oax"]],
-   sug:["Falls Reforma vom 08.12. hierher wandert: 8:15 Start am Ángel, ca. 2 km zu Fuß bis zum Museum."]},
+},
  {date:"2026-12-11", clim:"oax", stage:"oax", title:"Monte Albán & Oaxaca Centro", sleep:"h-oax", items:[
    ["08:30","Monte Albán","Shuttle/Taxi ca. 25 Min., ca. 2 Std. vor Ort","montealban"],
    ["Ab 12:30","Mercado 20 de Noviembre & Benito Juárez","Rauchgasse, Tlayudas, Mole","mercado"],
